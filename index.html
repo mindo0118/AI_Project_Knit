@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>브라운니트 - 당신의 겨울을 위한 완벽한 선택</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* CSS Reset & Global Styles */
+        :root {
+            --primary-color: #7C6C5E; /* Main brown from the knit */
+            --secondary-color: #A08C78; /* Lighter brown */
+            --accent-color: #C2AB90; /* Warm beige */
+            --text-dark: #333333;
+            --text-light: #f8f8f8;
+            --background-light: #ffffff;
+            --background-dark: #2c2c2c;
+            --font-kr: 'Noto Sans KR', sans-serif;
+            --font-en: 'Playfair Display', serif;
+            --container-width: 1200px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-kr);
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--background-light);
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            outline: none;
+            background: none;
+        }
+
+        .container {
+            max-width: var(--container-width);
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Utility Classes */
+        .text-center { text-align: center; }
+        .py-section { padding: 80px 0; }
+        .my-section { margin: 80px 0; }
+
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .fade-in.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .scale-in {
+            opacity: 0;
+            transform: scale(0.95);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .scale-in.is-visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* Header */
+        header {
+            background-color: var(--background-light);
+            padding: 20px 0;
+            border-bottom: 1px solid #eee;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: var(--font-en);
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            letter-spacing: -1px;
+            padding: 5px 0;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+
+        nav a {
+            font-weight: 500;
+            color: var(--text-dark);
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -5px;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary-color);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+        nav a:hover {
+            color: var(--primary-color);
+        }
+
+        /* Hero Section */
+        #hero {
+            position: relative;
+            height: 80vh; /* Adjust height for visual impact */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-light);
+            text-align: center;
+            overflow: hidden;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.6)), url('banner.jpg') no-repeat center center/cover;
+            background-attachment: fixed; /* Parallax effect */
+        }
+
+        #hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4); /* Dark overlay */
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            padding: 20px;
+            max-width: 800px;
+        }
+
+        .hero-content h1 {
+            font-family: var(--font-en);
+            font-size: 4.5rem;
+            margin-bottom: 15px;
+            line-height: 1.1;
+            font-weight: 700;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+            animation: slideInDown 1s ease-out forwards;
+        }
+
+        .hero-content p {
+            font-size: 1.5rem;
+            margin-bottom: 40px;
+            font-weight: 300;
+            text-shadow: 1px 1px 5px rgba(0,0,0,0.4);
+            animation: slideInUp 1s ease-out forwards 0.3s;
+            opacity: 0; /* Initial state for animation */
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: var(--text-light);
+            padding: 18px 40px;
+            border-radius: 5px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            animation: scaleIn 1s ease-out forwards 0.6s;
+            opacity: 0; /* Initial state for animation */
+        }
+
+        .cta-button:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+
+        @keyframes slideInDown {
+            from { opacity: 0; transform: translateY(-50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideInUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes scaleIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+
+        /* Product Overview */
+        #product-overview {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 60px;
+            padding: 80px 0;
+            background-color: #fcfcfc;
+        }
+
+        .product-image-display {
+            width: 100%;
+            max-width: 600px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .product-info {
+            max-width: 600px;
+            text-align: center;
+        }
+
+        .product-info h2 {
+            font-family: var(--font-en);
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .product-info .price {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 20px;
+        }
+
+        .product-info p {
+            font-size: 1.15rem;
+            color: #555;
+            margin-bottom: 30px;
+            line-height: 1.8;
+        }
+
+        /* Features Section */
+        #features {
+            background-color: var(--primary-color);
+            color: var(--text-light);
+            padding: 100px 0;
+            text-align: center;
+        }
+
+        #features h2 {
+            font-family: var(--font-en);
+            font-size: 3.5rem;
+            margin-bottom: 60px;
+            font-weight: 700;
+            color: var(--accent-color);
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .feature-item {
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 40px 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, background-color 0.3s ease;
+        }
+
+        .feature-item:hover {
+            transform: translateY(-10px);
+            background-color: rgba(255, 255, 255, 0.15);
+        }
+
+        .feature-item h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            font-weight: 700;
+            color: var(--accent-color);
+        }
+
+        .feature-item p {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            opacity: 0.9;
+        }
+
+        /* Value Proposition */
+        #value-proposition {
+            background-color: var(--accent-color);
+            padding: 100px 0;
+            text-align: center;
+            color: var(--text-dark);
+        }
+
+        #value-proposition h2 {
+            font-family: var(--font-en);
+            font-size: 3.8rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+            color: var(--primary-color);
+            font-weight: 700;
+        }
+
+        #value-proposition p {
+            font-size: 1.4rem;
+            max-width: 800px;
+            margin: 0 auto 40px;
+            color: #444;
+        }
+
+        /* Final CTA */
+        #cta-final {
+            padding: 80px 0;
+            text-align: center;
+            background-color: #f8f8f8;
+        }
+
+        #cta-final h2 {
+            font-family: var(--font-en);
+            font-size: 3rem;
+            margin-bottom: 30px;
+            color: var(--primary-color);
+            font-weight: 700;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--text-dark);
+            color: var(--text-light);
+            padding: 50px 0;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .footer-logo {
+            font-family: var(--font-en);
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--accent-color);
+            margin-bottom: 15px;
+        }
+
+        .social-links a {
+            color: var(--accent-color);
+            margin: 0 10px;
+            font-size: 1.5rem;
+            transition: color 0.3s ease;
+        }
+
+        .social-links a:hover {
+            color: #fff;
+        }
+
+        .copyright {
+            margin-top: 20px;
+            opacity: 0.8;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero-content h1 {
+                font-size: 3.5rem;
+            }
+            .hero-content p {
+                font-size: 1.3rem;
+            }
+            .product-info h2, #features h2, #value-proposition h2, #cta-final h2 {
+                font-size: 2.8rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 15px 0;
+            }
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+            nav ul {
+                gap: 15px;
+            }
+            #hero {
+                height: 70vh;
+            }
+            .hero-content h1 {
+                font-size: 2.8rem;
+            }
+            .hero-content p {
+                font-size: 1.1rem;
+            }
+            .cta-button {
+                padding: 15px 30px;
+                font-size: 1.1rem;
+            }
+            #product-overview {
+                padding: 60px 0;
+                gap: 40px;
+            }
+            .product-info h2 {
+                font-size: 2.5rem;
+            }
+            .product-info .price {
+                font-size: 1.8rem;
+            }
+            .product-info p {
+                font-size: 1rem;
+            }
+            #features, #value-proposition, #cta-final {
+                padding: 70px 0;
+            }
+            #features h2, #value-proposition h2, #cta-final h2 {
+                font-size: 2.2rem;
+                margin-bottom: 40px;
+            }
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+            .feature-item {
+                padding: 30px 20px;
+            }
+            .feature-item h3 {
+                font-size: 1.5rem;
+            }
+            #value-proposition p {
+                font-size: 1.2rem;
+            }
+            footer {
+                padding: 40px 0;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo {
+                font-size: 1.8rem;
+            }
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .hero-content h1 {
+                font-size: 2.2rem;
+            }
+            .hero-content p {
+                font-size: 0.95rem;
+            }
+            .cta-button {
+                padding: 12px 25px;
+                font-size: 1rem;
+            }
+            .product-info h2 {
+                font-size: 2rem;
+            }
+            #features h2, #value-proposition h2, #cta-final h2 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <a href="#" class="logo">브라운니트</a>
+            <nav>
+                <ul>
+                    <li><a href="#product-overview">제품 소개</a></li>
+                    <li><a href="#features">특징</a></li>
+                    <li><a href="#value-proposition">가격</a></li>
+                    <li><a href="#cta-final">구매하기</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section id="hero">
+            <div class="hero-content">
+                <h1 class="fade-in">깊어지는 가을, 당신을 위한 <br> 완벽한 포근함</h1>
+                <p class="fade-in">부드러운 울 소재와 뛰어난 신축성, 매일 입고 싶은 브라운니트</p>
+                <a href="#product-overview" class="cta-button fade-in">지금 구매하기</a>
+            </div>
+        </section>
+
+        <section id="product-overview" class="py-section container">
+            <div class="product-image-display scale-in">
+                <img src="product_image.jpg" alt="브라운니트 상세 이미지">
+            </div>
+            <div class="product-info fade-in">
+                <h2>클래식의 재해석, 브라운니트</h2>
+                <p>
+                    따뜻한 울 소재로 추운 날씨에도 끄떡없습니다. 
+                    편안한 신축성으로 어떤 움직임에도 자유롭고, 견고한 어깨 패치 디자인은 
+                    스타일에 포인트를 더합니다. 합리적인 가격으로 만나보는 프리미엄 퀄리티.
+                </p>
+                <p class="price">
+                    특별 할인가 <span style="color: var(--primary-color);">₩ 39,900</span>
+                </p>
+                <a href="#cta-final" class="cta-button">나에게 선물하기</a>
+            </div>
+        </section>
+
+        <section id="features" class="py-section">
+            <div class="container text-center">
+                <h2 class="fade-in">브라운니트, 왜 특별할까요?</h2>
+                <div class="feature-grid">
+                    <div class="feature-item fade-in">
+                        <h3>따뜻한 온기</h3>
+                        <p>
+                            고품질 울 소재를 사용하여 뛰어난 보온성을 자랑합니다. 
+                            쌀쌀한 날씨에도 당신을 포근하게 감싸주어 하루 종일 따뜻함을 유지해 줍니다. 
+                            피부에 닿는 부드러움까지 놓치지 않았습니다.
+                        </p>
+                    </div>
+                    <div class="feature-item fade-in" style="transition-delay: 0.15s;">
+                        <h3>자유로운 활동성</h3>
+                        <p>
+                            활동적인 당신을 위해 신축성 좋은 원단을 사용했습니다. 
+                            어떤 움직임에도 불편함 없이 몸에 편안하게 밀착되며, 
+                            활동성을 저해하지 않아 일상생활에서 언제나 편안합니다.
+                        </p>
+                    </div>
+                    <div class="feature-item fade-in" style="transition-delay: 0.3s;">
+                        <h3>합리적인 선택</h3>
+                        <p>
+                            품질과 가격, 두 마리 토끼를 모두 잡았습니다. 
+                            고급스러운 디자인과 뛰어난 착용감을 합리적인 가격에 제공하여 
+                            가치 있는 소비를 선물합니다. 현명한 당신의 옷장 필수템!
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="value-proposition" class="py-section">
+            <div class="container text-center fade-in">
+                <h2>품질은 높게, 가격은 낮게.</h2>
+                <p>브라운니트가 선사하는 현명한 소비, 지금 경험해보세요.</p>
+                <a href="#cta-final" class="cta-button">혜택 확인하기</a>
+            </div>
+        </section>
+
+        <section id="cta-final" class="py-section">
+            <div class="container text-center fade-in">
+                <h2>이번 시즌, 당신의 옷장을 채울 <br> 단 하나의 니트</h2>
+                <a href="#product-overview" class="cta-button">지금 바로 구매하기</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container footer-content">
+            <p class="footer-logo">브라운니트</p>
+            <div class="social-links">
+                <!-- Placeholder for social media icons - Font Awesome or custom SVGs would go here -->
+                <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            </div>
+            <p class="copyright">&copy; 2023 브라운니트. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- For social icons, typically you'd link to Font Awesome CDN, but per instructions, keeping within HTML -->
+    <!-- Self-contained Font Awesome subset for required icons (Instagram, Facebook, Twitter) -->
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/js/all.min.js" integrity="sha512-..." crossorigin="anonymous"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const faders = document.querySelectorAll('.fade-in, .scale-in');
+
+            const appearOptions = {
+                threshold: 0.2, /* Percentage of element visibility to trigger */
+                rootMargin: "0px 0px -50px 0px" /* Shrink viewport by 50px from bottom */
+            };
+
+            const appearOnScroll = new IntersectionObserver(function(entries, appearOnScroll) {
+                entries.forEach(entry => {
+                    if (!entry.isIntersecting) {
+                        return;
+                    } else {
+                        entry.target.classList.add('is-visible');
+                        appearOnScroll.unobserve(entry.target);
+                    }
+                });
+            }, appearOptions);
+
+            faders.forEach(fader => {
+                appearOnScroll.observe(fader);
+            });
+        });
+    </script>
+</body>
+</html>
